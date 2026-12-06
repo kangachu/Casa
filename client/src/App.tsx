@@ -11,7 +11,7 @@ import {
 import { DashboardPage } from './DashboardPage';
 import './App.css';
 
-const API = 'http://localhost:3000/api';
+const API = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
 
 type Listing = {
   id: string;
@@ -36,13 +36,6 @@ const photos = [
   'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000',
   'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1000',
   'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1000',
-];
-
-const demoHomes = [
-  {id:'demo-1',title:'The Sunday Residence',town:'Mombasa',estate:'Nyali',propertyType:'Apartment',bedrooms:2,monthlyRent:35000,distanceToTown:4,security:['Gated compound'],amenities:['Parking','Water'],imageUrl:photos[0],description:'A bright, spacious apartment with a welcoming living area.',contactName:'Demo contact',contactPhone:'0700000000',available:true},
-  {id:'demo-2',title:'The Little Haven',town:'Mombasa',estate:'Bamburi',propertyType:'Bedsitter',bedrooms:1,monthlyRent:12000,distanceToTown:7,security:['Secure entrance'],amenities:['Water','Electricity'],imageUrl:photos[1],description:'A comfortable, thoughtfully arranged home.',contactName:'Demo contact',contactPhone:'0700000000',available:true},
-  {id:'demo-3',title:'Palm House',town:'Mombasa',estate:'Tudor',propertyType:'Apartment',bedrooms:3,monthlyRent:48000,distanceToTown:3,security:['Perimeter wall'],amenities:['Parking','Balcony'],imageUrl:photos[2],description:'A lovely family-sized home with generous spaces.',contactName:'Demo contact',contactPhone:'0700000000',available:true},
-  {id:'demo-4',title:'The Lavender Studio',town:'Mombasa',estate:'Kizingo',propertyType:'Studio',bedrooms:1,monthlyRent:22000,distanceToTown:2,security:['Gated compound'],amenities:['Wi-Fi','Water'],imageUrl:photos[3],description:'A calm studio in a convenient location.',contactName:'Demo contact',contactPhone:'0700000000',available:true},
 ];
 
 const blank = {
@@ -111,7 +104,7 @@ function App() {
 
   useEffect(()=>{refresh()},[]);
 
-  const homes = listings.length ? listings : demoHomes as Listing[];
+  const homes = listings;
 
   return (
     <BrowserRouter>
