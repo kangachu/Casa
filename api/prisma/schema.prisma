@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model RentalListing {
+  id             String   @id @default(cuid())
+  title          String
+  description    String
+  town           String
+  estate         String
+  address        String?
+  propertyType   String
+  bedrooms       Int      @default(0)
+  monthlyRent    Int
+  distanceToTown Float?
+  security       String[] @default([])
+  amenities      String[] @default([])
+  imageUrl       String?
+  contactName    String
+  contactPhone   String
+  available      Boolean  @default(true)
+  ownerId        String?
+  owner          User?    @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([town])
+  @@index([estate])
+  @@index([monthlyRent])
+  @@index([propertyType])
+  @@index([available])
+  @@index([ownerId])
+}
+
+
+model User {
+  id           String          @id @default(cuid())
+  fullName     String
+  email        String          @unique
+  passwordHash String
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  listings     RentalListing[]
+}
